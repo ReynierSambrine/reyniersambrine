@@ -447,7 +447,7 @@
             <article class="flex h-full flex-col rounded-2xl border border-[#e7e0d5] bg-white p-6 shadow-sm sm:p-7">
               <div data-rating-container class="text-lg tracking-widest text-[#a66e19]"><span data-stars aria-hidden="true"></span><span data-rating class="sr-only"></span></div>
               <blockquote class="editorial mt-5 flex-1 text-xl leading-relaxed text-[#14213a]"><p data-quote></p></blockquote>
-              <footer class="mt-6 border-t border-[#e7e0d5] pt-5">
+              <footer data-attribution class="mt-6 border-t border-[#e7e0d5] pt-5">
                 <p data-name class="font-semibold text-[#14213a]"></p>
                 <p class="mt-1 text-sm text-slate-600"><span data-role-container><span data-role></span> · </span><span data-region></span></p>
               </footer>
@@ -625,6 +625,10 @@
       region: 'Port St Lucie'
     }, {
       quote: {
+        es: 'Gracias por tu lindo trabajo y profesionalismo y por lograr hacer mi sueño realidad. Cuando ya pensaba que no podría comprar apareció esa solución y conmigo fue el primer experimento como tú lo decías y al final todo se dió. Quien compre casa contigo no se va arrepentir nunca. Bendiciones'
+      }
+    }, {
+      quote: {
         es: 'Gracias por tu gran apoyo y trabajo, por lograr mi sueño, estoy muy feliz y agradecida y no me arrepiento de haberte escogido como mi Realtor, ¡eres el mejor! Bendiciones.'
       },
       name: 'Maralys',
@@ -654,12 +658,13 @@
           card.querySelector('[data-stars]').textContent = '★'.repeat(testimonial.rating) + '☆'.repeat(5 - testimonial.rating);
           card.querySelector('[data-rating]').textContent = dictionary.rating.replace('{rating}', testimonial.rating);
         }
-        card.querySelector('[data-name]').textContent = testimonial.name;
+        card.querySelector('[data-attribution]').hidden = !testimonial.name && !testimonial.role && !testimonial.region;
+        card.querySelector('[data-name]').textContent = testimonial.name || '';
         card.querySelector('[data-role-container]').hidden = !testimonial.role;
         if (testimonial.role) {
           card.querySelector('[data-role]').textContent = dictionary[testimonial.role];
         }
-        card.querySelector('[data-region]').textContent = testimonial.region;
+        card.querySelector('[data-region]').textContent = testimonial.region || '';
         list.appendChild(card);
       });
       empty.hidden = testimonials.length > 0;
