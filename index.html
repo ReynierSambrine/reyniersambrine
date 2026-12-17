@@ -341,6 +341,7 @@
               <label class="text-sm text-slate-600"><span data-i18n="loanTermLabel">Plazo (años)</span><select id="loan-term" class="mt-2 w-full rounded-xl px-4 py-4 text-base"><option value="15">15</option><option value="20">20</option><option value="30" selected>30</option></select></label>
               <label class="text-sm text-slate-600"><span data-i18n="taxRateLabel">Impuestos anuales ($)</span><input id="annual-taxes" type="number" min="0" step="100" placeholder="0" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
               <label class="text-sm text-slate-600"><span data-i18n="insuranceLabel">Seguro anual ($)</span><input id="annual-insurance" type="number" min="0" step="100" value="4200" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
+              <label class="text-sm text-slate-600"><span data-i18n="mortgageHoaLabel">HOA mensual ($)</span><input id="monthly-hoa" type="number" min="0" step="10" placeholder="0" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
             </div>
             <div class="mt-6 rounded-2xl bg-[#172f50] p-6 text-white">
               <p data-i18n="estimatedPayment" class="text-sm text-slate-200">Pago mensual estimado</p>
@@ -510,6 +511,11 @@
       it: {
         languageLabel:'Seleziona la lingua',navAbout:'Chi sono',navBuySell:'Compra/Vendi',navProperties:'Immobili/Terreni',navAreas:'Zone servite',navTestimonials:'Testimonianze',navContact:'Contatti',heroBadge:'Miami REALTORS® & NABOR · Key & Legacy Realty',heroTitle:'La tua prossima casa in Florida inizia con',heroEmphasis:'una consulenza di fiducia.',heroDescription:'Compra, vendi o investi con una guida personale, una strategia chiara e una conoscenza locale.',whatsappCta:'Parliamo del tuo prossimo passo',propertiesCta:'Esplora gli immobili',aboutEyebrow:'Chi sono',aboutTitle:'Impegno, integrità ed esperienza',aboutDescription:'Come agente immobiliare abilitato in Florida, offro un servizio personalizzato e una conoscenza approfondita del mercato. Rappresento ogni cliente con professionalità, trasparenza e discrezione.',philosophyTitle:'Il mio approccio',philosophyDescription:'Ogni cliente è unico. Riceverai un piano strategico su misura per i tuoi obiettivi immobiliari.',buyEyebrow:'Acquista casa',buyHeadline:'Trova la casa ideale con un piano chiaro.',buyIntro:'Comprare casa è una delle decisioni più importanti della vita. Ti accompagno dalla pre-approvazione fino alla consegna delle chiavi.',buyStep1Title:'Consulenza',buyStep1Text:'Definiamo obiettivi, budget e zone di interesse.',buyStep2Title:'Pre-approvazione',buyStep2Text:'Ti metto in contatto con finanziatori affidabili.',buyStep3Title:'Ricerca',buyStep3Text:'Accesso a immobili e opportunità di mercato.',buyStep4Title:'Offerta e negoziazione',buyStep4Text:'Strategia per ottenere il prezzo e le condizioni migliori.',buyStep5Title:'Chiusura',buyStep5Text:'Ispezione, valutazione, titolo e firma senza sorprese.',mortgageTitle:'Calcolatore mutuo',housePriceLabel:'Prezzo della casa ($)',downPaymentLabel:'Anticipo (%)',interestRateLabel:'Tasso d’interesse (%)',loanTermLabel:'Durata (anni)',taxRateLabel:'Imposte annuali ($)',insuranceLabel:'Assicurazione annuale ($)',estimatedPayment:'Rata mensile stimata',mortgageDisclaimer:'Stima informativa. Esclude HOA e assicurazione mutuo (PMI). Consulta un finanziatore.',buyerFormTitle:'Raccontami cosa cerchi',fullNameLabel:'Nome completo',emailLabel:'Email',phoneLabel:'Telefono',budgetLabel:'Budget',budget1:'< $300K',budget2:'$300K–$500K',budget3:'$500K–$750K',budget4:'$750K+',propertyTypeLabel:'Tipo di immobile',typeHouse:'Casa indipendente',typeCondo:'Condominio',typeTownhouse:'Townhouse',typeLand:'Terreno',typeOther:'Altro',citiesLabel:'Città o dettagli',sendInquiry:'Invia richiesta',buyerEmailSubject:'Nuova richiesta acquisto casa',sellEyebrow:'Vendi il tuo immobile',sellHeadline:'Vendi al miglior prezzo, in meno tempo.',sellIntro:'Un piano marketing completo per valorizzare il tuo immobile e raggiungere gli acquirenti giusti.',sellStep1Title:'Analisi di mercato gratuita',sellStep1Text:'Valutazione basata sulle vendite comparabili recenti della zona.',sellStep2Title:'Foto e video professionali',sellStep2Text:'Materiale visivo di qualità per presentare l’immobile.',sellStep3Title:'Marketing digitale bilingue',sellStep3Text:'MLS, portali principali, social media e promozione.',sellStep4Title:'Preparazione e staging',sellStep4Text:'Consigli per presentare al meglio il tuo immobile.',sellStep5Title:'Negoziazione esperta',sellStep5Text:'Esaminiamo le offerte e tuteliamo i tuoi interessi.',sellStep6Title:'Assistenza fino alla chiusura',sellStep6Text:'Coordinamento durante tutto il processo fino alla firma.',valuationTitle:'Quanto vale il tuo immobile?',valuationIntro:'Richiedi una valutazione gratuita e senza impegno con analisi comparativa personalizzata.',propertyAddressLabel:'Indirizzo dell’immobile',sellerNameLabel:'Nome',sellTimelineLabel:'Quando desideri vendere?',timeline1:'0–3 mesi',timeline2:'3–6 mesi',timeline6:'Oltre 6 mesi',timelineExploring:'Sto solo valutando',homeDetailsLabel:'Dettagli (camere, bagni, migliorie)',valuationSubmit:'Richiedi valutazione gratuita',valuationEmailSubject:'Richiesta valutazione immobile',propertiesEyebrow:'Immobili e terreni',propertiesTitle:'Trova il tuo prossimo immobile',propertiesDescription:'Prossimamente: immobili e terreni esclusivi nelle migliori zone della Florida.',areasEyebrow:'Zone servite',areasTitle:'Miami e sud della Florida',testimonialsEyebrow:'Testimonianze',testimonialsTitle:'Le esperienze dei nostri clienti',footerWhatsapp:'Contattami su WhatsApp'
       }
+    };
+    const mortgageTranslations = {
+      es: { mortgageHoaLabel: 'HOA mensual ($)', mortgageDisclaimer: 'Estimación informativa. No incluye seguro hipotecario (PMI). Consulta con un prestamista.' },
+      en: { mortgageHoaLabel: 'Monthly HOA ($)', mortgageDisclaimer: 'Estimate for informational purposes. Excludes PMI. Consult a lender.' },
+      it: { mortgageHoaLabel: 'HOA mensile ($)', mortgageDisclaimer: 'Stima informativa. Esclude l’assicurazione mutuo (PMI). Consulta un finanziatore.' }
     };
 
     const aboutTranslations = {
@@ -689,7 +695,7 @@
     const languageSelector = document.getElementById('language-selector');
     function setLanguage(language) {
       const chosen = translations[language] ? language : 'es';
-      const dictionary = { ...translations[chosen], ...aboutTranslations[chosen], ...areasTranslations[chosen], ...contactTranslations[chosen], ...testimonialTranslations[chosen] };
+      const dictionary = { ...translations[chosen], ...mortgageTranslations[chosen], ...aboutTranslations[chosen], ...areasTranslations[chosen], ...contactTranslations[chosen], ...testimonialTranslations[chosen] };
       document.documentElement.lang = chosen;
       document.querySelectorAll('[data-i18n]').forEach((el) => { const text = dictionary[el.dataset.i18n]; if (text) el.textContent = text; });
       document.querySelectorAll('[data-i18n-value]').forEach((el) => { const text = dictionary[el.dataset.i18nValue]; if (text) el.value = text; });
@@ -727,23 +733,24 @@
       const years = Number(document.getElementById('loan-term').value) || 30;
       const annualTaxes = Math.max(0, Number(document.getElementById('annual-taxes').value) || 0);
       const insurance = Math.max(0, Number(document.getElementById('annual-insurance').value) || 0);
+      const monthlyHoa = Math.max(0, Number(document.getElementById('monthly-hoa').value) || 0);
       const principal = price * (1 - downPercent / 100);
       const months = years * 12;
       const monthlyRate = annualRate / 12;
       const principalInterest = monthlyRate === 0 ? principal / months : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
       const monthlyTax = annualTaxes / 12;
       const monthlyInsurance = insurance / 12;
-      const total = principalInterest + monthlyTax + monthlyInsurance;
+      const total = principalInterest + monthlyTax + monthlyInsurance + monthlyHoa;
       document.getElementById('monthly-payment').textContent = money.format(total);
       const breakdown = document.getElementById('payment-breakdown');
       const language = languageSelector.value;
       breakdown.textContent = language === 'en'
-        ? `Principal & interest ${money.format(principalInterest)} · Taxes ${money.format(monthlyTax)} · Insurance ${money.format(monthlyInsurance)} · Loan ${money.format(principal)}`
+        ? `Principal & interest ${money.format(principalInterest)} · Taxes ${money.format(monthlyTax)} · Insurance ${money.format(monthlyInsurance)} · HOA ${money.format(monthlyHoa)} · Loan ${money.format(principal)}`
         : language === 'it'
-          ? `Capitale e interessi ${money.format(principalInterest)} · Imposte ${money.format(monthlyTax)} · Assicurazione ${money.format(monthlyInsurance)} · Mutuo ${money.format(principal)}`
-          : `Capital e intereses ${money.format(principalInterest)} · Impuestos ${money.format(monthlyTax)} · Seguro ${money.format(monthlyInsurance)} · Préstamo ${money.format(principal)}`;
+          ? `Capitale e interessi ${money.format(principalInterest)} · Imposte ${money.format(monthlyTax)} · Assicurazione ${money.format(monthlyInsurance)} · HOA ${money.format(monthlyHoa)} · Mutuo ${money.format(principal)}`
+          : `Capital e intereses ${money.format(principalInterest)} · Impuestos ${money.format(monthlyTax)} · Seguro ${money.format(monthlyInsurance)} · HOA ${money.format(monthlyHoa)} · Préstamo ${money.format(principal)}`;
     }
-    document.querySelectorAll('#house-price,#down-payment,#interest-rate,#loan-term,#annual-taxes,#annual-insurance').forEach((input) => input.addEventListener('input', calculateMortgage));
+    document.querySelectorAll('#house-price,#down-payment,#interest-rate,#loan-term,#annual-taxes,#annual-insurance,#monthly-hoa').forEach((input) => input.addEventListener('input', calculateMortgage));
     languageSelector.addEventListener('change', calculateMortgage);
     calculateMortgage();
   </script>
