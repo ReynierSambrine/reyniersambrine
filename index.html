@@ -334,9 +334,9 @@
         <div class="grid items-start gap-6 lg:grid-cols-2">
           <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9" aria-labelledby="mortgage-heading">
             <h3 id="mortgage-heading" data-i18n="mortgageTitle" class="editorial mb-6 text-2xl text-[#141414] sm:text-3xl">Calculadora de Hipoteca</h3>
-            <form id="mortgage-form">
+            <form id="mortgage-form" novalidate>
               <div class="grid gap-x-4 gap-y-4 sm:grid-cols-2">
-                <label class="text-sm text-slate-600"><span data-i18n="housePriceLabel">Precio de la casa ($)</span><input id="house-price" type="number" min="1" step="1000" value="450000" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
+                <label class="text-sm text-slate-600"><span data-i18n="housePriceLabel">Precio de la casa ($)</span><input id="house-price" type="number" min="0" step="1000" value="450000" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
                 <label class="text-sm text-slate-600"><span data-i18n="downPaymentLabel">Pago inicial (%)</span><input id="down-payment" type="number" min="0" max="100" step="0.5" value="10" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
                 <label class="text-sm text-slate-600"><span data-i18n="interestRateLabel">Tasa de interés (%)</span><input id="interest-rate" type="number" min="0" max="30" step="0.05" value="6.5" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
                 <label class="text-sm text-slate-600"><span data-i18n="loanTermLabel">Plazo (años)</span><select id="loan-term" class="mt-2 w-full rounded-xl px-4 py-4 text-base"><option value="15">15</option><option value="20">20</option><option value="30" selected>30</option></select></label>
@@ -344,8 +344,9 @@
                 <label class="text-sm text-slate-600"><span data-i18n="insuranceLabel">Seguro anual ($)</span><input id="annual-insurance" type="number" min="0" step="100" value="4200" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
                 <label class="text-sm text-slate-600"><span data-i18n="mortgageHoaLabel">HOA mensual ($)</span><input id="monthly-hoa" type="number" min="0" step="10" placeholder="0" class="mt-2 w-full rounded-xl px-4 py-4 text-base"></label>
               </div>
-              <div class="mt-4 flex justify-end">
+              <div class="mt-4 flex flex-wrap justify-end gap-3">
                 <button id="mortgage-reset" type="button" data-i18n="mortgageResetLabel" class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Reset</button>
+                <button id="mortgage-calculate" type="submit" data-i18n="mortgageCalculateLabel" class="rounded-xl bg-[#c9a35f] px-6 py-3 text-sm font-semibold text-[#151515] transition hover:bg-[#b68d4d]">Calcular</button>
               </div>
             </form>
             <div class="mt-6 rounded-2xl bg-[#172f50] p-6 text-white">
@@ -518,9 +519,9 @@
       }
     };
     const mortgageTranslations = {
-      es: { mortgageHoaLabel: 'HOA mensual ($)', mortgageResetLabel: 'Reset', mortgageDisclaimer: 'Estimación informativa. No incluye seguro hipotecario (PMI). Consulta con un prestamista.' },
-      en: { mortgageHoaLabel: 'Monthly HOA ($)', mortgageResetLabel: 'Reset', mortgageDisclaimer: 'Estimate for informational purposes. Excludes PMI. Consult a lender.' },
-      it: { mortgageHoaLabel: 'HOA mensile ($)', mortgageResetLabel: 'Ripristina', mortgageDisclaimer: 'Stima informativa. Esclude l’assicurazione mutuo (PMI). Consulta un finanziatore.' }
+      es: { mortgageHoaLabel: 'HOA mensual ($)', mortgageResetLabel: 'Reset', mortgageCalculateLabel: 'Calcular', mortgageDisclaimer: 'Estimación informativa. No incluye seguro hipotecario (PMI). Consulta con un prestamista.' },
+      en: { mortgageHoaLabel: 'Monthly HOA ($)', mortgageResetLabel: 'Reset', mortgageCalculateLabel: 'Calculate', mortgageDisclaimer: 'Estimate for informational purposes. Excludes PMI. Consult a lender.' },
+      it: { mortgageHoaLabel: 'HOA mensile ($)', mortgageResetLabel: 'Ripristina', mortgageCalculateLabel: 'Calcola', mortgageDisclaimer: 'Stima informativa. Esclude l’assicurazione mutuo (PMI). Consulta un finanziatore.' }
     };
 
     const aboutTranslations = {
@@ -755,13 +756,19 @@
           ? `Capitale e interessi ${money.format(principalInterest)} · Imposte ${money.format(monthlyTax)} · Assicurazione ${money.format(monthlyInsurance)} · HOA ${money.format(monthlyHoa)} · Mutuo ${money.format(principal)}`
           : `Capital e intereses ${money.format(principalInterest)} · Impuestos ${money.format(monthlyTax)} · Seguro ${money.format(monthlyInsurance)} · HOA ${money.format(monthlyHoa)} · Préstamo ${money.format(principal)}`;
     }
-    document.getElementById('mortgage-reset').addEventListener('click', () => {
-      document.getElementById('mortgage-form').reset();
+    let mortgageCalculated = false;
+    document.getElementById('mortgage-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      mortgageCalculated = true;
       calculateMortgage();
     });
-    document.querySelectorAll('#house-price,#down-payment,#interest-rate,#loan-term,#annual-taxes,#annual-insurance,#monthly-hoa').forEach((input) => input.addEventListener('input', calculateMortgage));
-    languageSelector.addEventListener('change', calculateMortgage);
-    calculateMortgage();
+    document.getElementById('mortgage-reset').addEventListener('click', () => {
+      document.querySelectorAll('#mortgage-form input').forEach((input) => { input.value = '0'; });
+      document.getElementById('monthly-payment').textContent = money.format(0);
+      document.getElementById('payment-breakdown').textContent = '';
+      mortgageCalculated = false;
+    });
+    languageSelector.addEventListener('change', () => { if (mortgageCalculated) calculateMortgage(); });
   </script>
 </body>
 </html>
